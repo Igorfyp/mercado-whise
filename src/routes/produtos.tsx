@@ -3,13 +3,13 @@ import { categories, products } from "@/lib/products";
 import { ProductCard } from "@/components/site/ProductCard";
 import { PageShell } from "@/components/site/PageShell";
 
-type Search = { categoria?: string; q?: string; ordem?: string };
+type Search = { categoria?: string | undefined; q?: string | undefined; ordem?: string | undefined };
 
 export const Route = createFileRoute("/produtos")({
   validateSearch: (s: Record<string, unknown>): Search => ({
-    categoria: typeof s.categoria === "string" ? s.categoria : undefined,
-    q: typeof s.q === "string" ? s.q : undefined,
-    ordem: typeof s.ordem === "string" ? s.ordem : undefined,
+    categoria: typeof s["categoria"] === "string" ? s["categoria"] : undefined,
+    q: typeof s["q"] === "string" ? s["q"] : undefined,
+    ordem: typeof s["ordem"] === "string" ? s["ordem"] : undefined,
   }),
   head: () => ({
     meta: [
