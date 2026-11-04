@@ -6,6 +6,10 @@ import mouse from "@/assets/p-mouse.jpg";
 import celular from "@/assets/p-celular.jpg";
 import headphone from "@/assets/p-headphone.jpg";
 import beleza from "@/assets/p-beleza.jpg";
+import cafeteira from "@/assets/p-cafeteira.jpg";
+import ringlight from "@/assets/p-ringlight.jpg";
+import garrafa from "@/assets/p-garrafa.jpg";
+import mochila from "@/assets/p-mochila.jpg";
 
 export type Category = { slug: string; name: string; image: string };
 
@@ -89,6 +93,14 @@ export const products: Product[] = [
     specs: ["Batom matte longa duração", "Gloss com brilho", "Pincel de cerdas macias", "Não testado em animais"],
     inBox: ["1 batom", "1 gloss", "1 batom nude", "1 pincel", "Necessaire"],
   },
+  { id: "cafeteira-eletrica", name: "Cafeteira Elétrica 30 Xícaras", category: "casa-cozinha", image: cafeteira, price: 139.9, oldPrice: 219.9, rating: 4.7, reviews: "6,2k",
+    description: "Cafeteira com jarra de vidro, placa que mantém o café quente e filtro permanente lavável.", specs: ["Capacidade 1,2L (30 xícaras)", "800W", "Corta-pingos", "127V ou 220V"], inBox: ["Cafeteira", "Jarra de vidro", "Filtro permanente"] },
+  { id: "ring-light-tripe", name: "Ring Light 26cm com Tripé", category: "acessorios", image: ringlight, price: 99.9, oldPrice: 169.9, rating: 4.8, reviews: "9,3k",
+    description: "Iluminação perfeita para fotos, vídeos e lives. Tripé ajustável até 2m e suporte para celular.", specs: ["3 tons de luz", "10 níveis de brilho", "Tripé até 2,1m", "Alimentação USB"], inBox: ["Ring light", "Tripé", "Suporte de celular", "Controle no cabo"] },
+  { id: "garrafa-termica-inox", name: "Garrafa Térmica Inox 750ml", category: "casa-cozinha", image: garrafa, price: 59.9, oldPrice: 99.9, rating: 4.9, reviews: "11,8k",
+    description: "Mantém bebidas geladas por 24h e quentes por 12h. Aço inox, não pega gosto e não vaza.", specs: ["750ml", "Parede dupla a vácuo", "Livre de BPA", "Gelado 24h / quente 12h"], inBox: ["Garrafa térmica"] },
+  { id: "mochila-notebook", name: "Mochila Executiva para Notebook", category: "acessorios", image: mochila, price: 149.9, oldPrice: 259.9, rating: 4.7, reviews: "4,9k",
+    description: "Mochila resistente à água com compartimento acolchoado para notebook até 15,6\" e vários bolsos.", specs: ["Notebook até 15,6\"", "Tecido impermeável", "Saída USB externa", "Alças acolchoadas"], inBox: ["Mochila"] },
 ];
 
 export const discount = (p: Product) => Math.round((1 - p.price / p.oldPrice) * 100);
@@ -100,8 +112,8 @@ export const SHIPPING_FEE = 19.9;
 export const shippingFor = (subtotal: number) => (subtotal >= FREE_SHIPPING_MIN || subtotal === 0 ? 0 : SHIPPING_FEE);
 
 export const STORE = {
-  phone: "(11) 98765-4321",
-  whatsapp: "5511987654321",
-  email: "contato@whise.com",
+  phone: "(84) 98185-0351",
+  whatsapp: "5584981850351",
+  email: "igor.andrei3558@gmail.com",
   hours: "Seg - Sex: 8h às 22h",
 };
