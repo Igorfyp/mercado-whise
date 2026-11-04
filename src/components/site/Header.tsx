@@ -2,7 +2,6 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, ShoppingCart, Truck, User, X } from "lucide-react";
 import { useState } from "react";
 import logo from "@/assets/whise-logo.png.asset.json";
-import { categories } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 
 const navCls = "rounded-full px-3 py-1 text-sm font-semibold transition-colors hover:text-primary";
@@ -27,19 +26,7 @@ export function Header() {
 
         <nav className="hidden items-center gap-2 md:flex">
           <Link to="/" className={navCls} activeProps={active} activeOptions={{ exact: true }}>Início</Link>
-          <div className="group relative">
-            <Link to="/produtos" className={`${navCls} inline-flex items-center gap-1`} activeProps={active}>
-              Categorias <ChevronDown className="h-3 w-3" />
-            </Link>
-            <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100">
-              <div className="w-52 rounded-xl border bg-card p-2 shadow-xl">
-                {categories.map((c) => (
-                  <Link key={c.slug} to="/produtos" search={{ categoria: c.slug }} className="block rounded-lg px-3 py-2 text-sm hover:bg-muted hover:text-primary">{c.name}</Link>
-                ))}
-                <Link to="/produtos" className="block rounded-lg px-3 py-2 text-sm font-bold text-accent hover:bg-muted">Ver todos</Link>
-              </div>
-            </div>
-          </div>
+          <Link to="/produtos" className={navCls} activeProps={active}>Produtos</Link>
           <Link to="/ofertas" className={navCls} activeProps={active}>Ofertas</Link>
           <Link to="/sobre" className={navCls} activeProps={active}>Sobre</Link>
           <Link to="/contato" className={navCls} activeProps={active}>Contato</Link>
@@ -69,9 +56,6 @@ export function Header() {
         <nav className="mx-4 mb-4 grid gap-1 rounded-xl border bg-card p-3 md:hidden" onClick={() => setOpen(false)}>
           <Link to="/" className="rounded-lg px-3 py-2 font-semibold hover:bg-muted">Início</Link>
           <Link to="/produtos" className="rounded-lg px-3 py-2 font-semibold hover:bg-muted">Todos os produtos</Link>
-          {categories.map((c) => (
-            <Link key={c.slug} to="/produtos" search={{ categoria: c.slug }} className="rounded-lg px-6 py-1.5 text-sm text-muted-foreground hover:bg-muted">{c.name}</Link>
-          ))}
           <Link to="/ofertas" className="rounded-lg px-3 py-2 font-semibold hover:bg-muted">Ofertas</Link>
           <Link to="/sobre" className="rounded-lg px-3 py-2 font-semibold hover:bg-muted">Sobre</Link>
           <Link to="/contato" className="rounded-lg px-3 py-2 font-semibold hover:bg-muted">Contato</Link>

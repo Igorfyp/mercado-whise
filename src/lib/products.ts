@@ -117,3 +117,10 @@ export const STORE = {
   email: "igor.andrei3558@gmail.com",
   hours: "Seg - Sex: 8h às 22h",
 };
+
+// Extra catalog: variants built from the base products (cores/versões).
+const variants = ["Preto", "Branco", "Azul", "Rosa", "Verde", "Cinza", "Vermelho", "Plus", "Max", "Lite"];
+products.push(...products.slice().flatMap((b) => variants.map((v, i) => ({
+  ...b, id: `${b.id}-${i}`, name: `${b.name} ${v}`, bestSeller: false,
+  price: Math.round(b.price * (0.85 + i * 0.04)) - 0.1, oldPrice: Math.round(b.oldPrice * (0.85 + i * 0.04)) - 0.1,
+}))));
