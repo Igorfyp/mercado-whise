@@ -34,11 +34,7 @@ function Produtos() {
   return (
     <PageShell title={cat ? cat.name : q ? `Busca: "${q}"` : "Todos os produtos"} subtitle={`${list.length} produto(s) encontrado(s)`}>
       <div className="flex flex-wrap items-center gap-2">
-        <Link to="/produtos" search={{}} className={chip} activeProps={on} activeOptions={{ includeSearch: true }}>Todos</Link>
-        {categories.map((c) => (
-          <Link key={c.slug} to="/produtos" search={{ categoria: c.slug }} className={chip} activeProps={on} activeOptions={{ includeSearch: true }}>{c.name}</Link>
-        ))}
-        <div className="ml-auto flex gap-2 text-sm">
+                <div className="ml-auto flex gap-2 text-sm">
           <Link to="/produtos" search={(p) => ({ ...p, ordem: "menor" })} className="text-muted-foreground hover:text-primary">Menor preço</Link>·
           <Link to="/produtos" search={(p) => ({ ...p, ordem: "maior" })} className="text-muted-foreground hover:text-primary">Maior preço</Link>
         </div>
