@@ -120,25 +120,13 @@ export const STORE = {
   hours: "Seg - Sex: 8h às 22h",
 };
 
-// Extra catalog: distinct model lines built from the base products, each with its own color look.
-const lines = [
-  ["Nova", 40], ["Prime", 90], ["Turbo", 150], ["Aurora", 200], ["Titan", 260],
-  ["Neo", 310], ["Vibe", 20], ["Zen", 120], ["Blaze", 340], ["Orbit", 180],
-] as const;
-const kw: Record<string, string> = {
-  "fone-bluetooth-pro": "earbuds", "smartwatch-ultra": "smartwatch", "caixa-de-som-portatil": "speaker",
-  "air-fryer-4l": "kitchen,appliance", "mouse-gamer-rgb": "computer,mouse", "smartphone-x5": "smartphone",
-  "headphone-bass": "headphones", "kit-maquiagem": "makeup", "cafeteira-eletrica": "coffee,maker",
-  "ring-light-tripe": "ringlight", "garrafa-termica-inox": "bottle", "mochila-notebook": "backpack",
-};
-const series = ["S1", "Air", "Pro+", "Mini", "GT", "One", "Flex", "Ultra", "Go", "Elite"];
-products.push(...products.slice().flatMap((b, bi) => lines.map(([l, hue], i) => ({
-  ...b, id: `${b.id}-${i}`, bestSeller: false,
-  name: `${b.name.split(" ").slice(0, 2).join(" ")} ${l} ${series[(i + bi) % 10]}`,
-  image: `https://loremflickr.com/600/600/${kw[b.id] ?? "gadget"}?lock=${bi * 10 + i + 1}`,
-  look: undefined as string | undefined && `hue-rotate(${hue}deg) saturate(${1 + (i % 3) * 0.3})${i % 2 ? " contrast(1.1)" : ""}`,
-  flip: false,
-  price: Math.round(b.price * (0.7 + i * 0.07)) - 0.1, oldPrice: Math.round(b.oldPrice * (0.7 + i * 0.07)) - 0.1,
-}))));
+// Extra catalog: real distinct products, each with its own photo.
+import catalog from "./catalog.json";
+products.push(...catalog.map((c, i) => ({
+  id: c.id, name: c.name, image: c.image, category: c.cat, price: c.price,
+  oldPrice: Math.round(c.price * 1.4) - 0.1, rating: c.rating, reviews: `${(i % 9) + 1},${i % 10}k`,
+  description: `${c.name} com qualidade garantida, envio rápido para todo o Brasil e 7 dias para troca.`,
+  specs: ["Produto original", "Garantia de 90 dias", "Nota fiscal inclusa"], inBox: ["1x " + c.name],
+})));
 
 export const imgStyle = (p: Product) => ({ filter: p.look, transform: p.flip ? "scaleX(-1)" : undefined });
