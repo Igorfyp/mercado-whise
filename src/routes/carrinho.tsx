@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { useCart } from "@/lib/cart";
-import { brl, shippingFor, FREE_SHIPPING_MIN } from "@/lib/products";
+import { brl, shippingFor, FREE_SHIPPING_MIN , imgStyle } from "@/lib/products";
 
 export const Route = createFileRoute("/carrinho")({
   head: () => ({ meta: [{ title: "Carrinho | WHISE" }, { name: "description", content: "Revise os produtos do seu carrinho e finalize a compra." }, { property: "og:title", content: "Carrinho | WHISE" }, { property: "og:description", content: "Revise os produtos do seu carrinho." }] }),
@@ -19,7 +19,7 @@ function Carrinho() {
         <div className="space-y-3 lg:col-span-2">
           {lines.map((l) => (
             <div key={l.id} className="flex items-center gap-4 rounded-xl border bg-card p-3">
-              <img src={l.product.image} alt={l.product.name} loading="lazy" className="h-20 w-20 rounded-lg object-cover" />
+              <img style={imgStyle(l.product)} src={l.product.image} alt={l.product.name} loading="lazy" className="h-20 w-20 rounded-lg object-cover" />
               <div className="flex-1">
                 <Link to="/produto/$id" params={{ id: l.id }} className="font-bold hover:text-primary">{l.product.name}</Link>
                 <p className="text-primary font-extrabold">{brl(l.product.price)}</p>

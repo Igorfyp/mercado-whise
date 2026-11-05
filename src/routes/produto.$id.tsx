@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-ro
 import { Check, Minus, Plus, RotateCcw, ShieldCheck, ShoppingCart, Star, Truck } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { brl, categories, discount, installment, products } from "@/lib/products";
+import { brl, categories, discount, installment, products , imgStyle } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 import { ProductCard } from "@/components/site/ProductCard";
 
@@ -43,7 +43,7 @@ function Produto() {
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
         <div className="card-glow relative overflow-hidden rounded-2xl">
           <span className="absolute left-0 top-0 rounded-br-xl bg-hot px-3 py-1.5 font-bold text-hot-foreground">-{discount(p)}%</span>
-          <img src={p.image} alt={p.name} width={816} height={816} className="aspect-square w-full object-cover" />
+          <img style={imgStyle(p)} src={p.image} alt={p.name} width={816} height={816} className="aspect-square w-full object-cover" />
         </div>
         <div>
           <h1 className="font-display text-4xl not-italic">{p.name}</h1>
