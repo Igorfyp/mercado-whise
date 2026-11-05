@@ -125,12 +125,19 @@ const lines = [
   ["Nova", 40], ["Prime", 90], ["Turbo", 150], ["Aurora", 200], ["Titan", 260],
   ["Neo", 310], ["Vibe", 20], ["Zen", 120], ["Blaze", 340], ["Orbit", 180],
 ] as const;
+const kw: Record<string, string> = {
+  "fone-bluetooth-pro": "earbuds", "smartwatch-ultra": "smartwatch", "caixa-de-som-portatil": "speaker",
+  "air-fryer-4l": "kitchen,appliance", "mouse-gamer-rgb": "computer,mouse", "smartphone-x5": "smartphone",
+  "headphone-bass": "headphones", "kit-maquiagem": "makeup", "cafeteira-eletrica": "coffee,maker",
+  "ring-light-tripe": "ringlight", "garrafa-termica-inox": "bottle", "mochila-notebook": "backpack",
+};
 const series = ["S1", "Air", "Pro+", "Mini", "GT", "One", "Flex", "Ultra", "Go", "Elite"];
 products.push(...products.slice().flatMap((b, bi) => lines.map(([l, hue], i) => ({
   ...b, id: `${b.id}-${i}`, bestSeller: false,
   name: `${b.name.split(" ").slice(0, 2).join(" ")} ${l} ${series[(i + bi) % 10]}`,
-  look: `hue-rotate(${hue}deg) saturate(${1 + (i % 3) * 0.3})${i % 2 ? " contrast(1.1)" : ""}`,
-  flip: i % 2 === 1,
+  image: `https://loremflickr.com/600/600/${kw[b.id] ?? "gadget"}?lock=${bi * 10 + i + 1}`,
+  look: undefined as string | undefined && `hue-rotate(${hue}deg) saturate(${1 + (i % 3) * 0.3})${i % 2 ? " contrast(1.1)" : ""}`,
+  flip: false,
   price: Math.round(b.price * (0.7 + i * 0.07)) - 0.1, oldPrice: Math.round(b.oldPrice * (0.7 + i * 0.07)) - 0.1,
 }))));
 
