@@ -19,7 +19,7 @@ function Carrinho() {
         <div className="space-y-3 lg:col-span-2">
           {lines.map((l) => (
             <div key={l.id} className="flex items-center gap-4 rounded-xl border bg-card p-3">
-              <img style={imgStyle(l.product)} src={l.product.image} alt={l.product.name} loading="lazy" className="h-20 w-20 rounded-lg object-cover" />
+              <img style={imgStyle(l.product)} src={l.product.image} alt={l.product.name} loading="lazy" className="h-20 w-20 rounded-lg bg-white object-contain" />
               <div className="flex-1">
                 <Link to="/produto/$id" params={{ id: l.id }} className="font-bold hover:text-primary">{l.product.name}</Link>
                 <p className="text-primary font-extrabold">{brl(l.product.price)}</p>
