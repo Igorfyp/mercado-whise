@@ -43,7 +43,7 @@ function Produto() {
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
         <div className="card-glow relative overflow-hidden rounded-2xl">
           <span className="absolute left-0 top-0 rounded-br-xl bg-hot px-3 py-1.5 font-bold text-hot-foreground">-{discount(p)}%</span>
-          <img style={imgStyle(p)} src={p.image} alt={p.name} width={816} height={816} className="aspect-square w-full bg-white object-contain" />
+          <img style={imgStyle(p)} src={p.image} alt={p.name} width={816} height={816} className="aspect-square w-full bg-black object-contain" />
         </div>
         <div>
           <h1 className="font-display text-4xl not-italic">{p.name}</h1>
