@@ -10,7 +10,7 @@ export function ProductCard({ p }: { p: Product }) {
     <div className="card-glow relative flex flex-col overflow-hidden rounded-xl p-3">
       <span className="absolute left-0 top-0 z-10 rounded-br-lg bg-hot px-2 py-1 text-xs font-bold text-hot-foreground">-{discount(p)}%</span>
       <Link to="/produto/$id" params={{ id: p.id }} className="block">
-        <img style={imgStyle(p)} src={p.image} alt={p.name} loading="lazy" width={816} height={816} className="aspect-square w-full rounded-lg bg-white object-contain transition-transform hover:scale-105" />
+        <img style={imgStyle(p)} src={p.image} alt={p.name} loading="lazy" width={816} height={816} className="aspect-square w-full rounded-lg bg-black object-contain transition-transform hover:scale-105" />
         <h3 className="mt-2 text-center text-sm font-bold">{p.name}</h3>
       </Link>
       <div className="mt-1 flex items-center justify-center gap-1 text-xs text-muted-foreground">
