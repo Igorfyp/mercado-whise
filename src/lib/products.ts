@@ -34,6 +34,8 @@ export type Product = {
   description: string;
   specs: string[];
   inBox: string[];
+  look?: string;
+  flip?: boolean;
 };
 
 export const products: Product[] = [
@@ -118,9 +120,18 @@ export const STORE = {
   hours: "Seg - Sex: 8h às 22h",
 };
 
-// Extra catalog: variants built from the base products (cores/versões).
-const variants = ["Preto", "Branco", "Azul", "Rosa", "Verde", "Cinza", "Vermelho", "Plus", "Max", "Lite"];
-products.push(...products.slice().flatMap((b) => variants.map((v, i) => ({
-  ...b, id: `${b.id}-${i}`, name: `${b.name} ${v}`, bestSeller: false,
-  price: Math.round(b.price * (0.85 + i * 0.04)) - 0.1, oldPrice: Math.round(b.oldPrice * (0.85 + i * 0.04)) - 0.1,
+// Extra catalog: distinct model lines built from the base products, each with its own color look.
+const lines = [
+  ["Nova", 40], ["Prime", 90], ["Turbo", 150], ["Aurora", 200], ["Titan", 260],
+  ["Neo", 310], ["Vibe", 20], ["Zen", 120], ["Blaze", 340], ["Orbit", 180],
+] as const;
+const series = ["S1", "Air", "Pro+", "Mini", "GT", "One", "Flex", "Ultra", "Go", "Elite"];
+products.push(...products.slice().flatMap((b, bi) => lines.map(([l, hue], i) => ({
+  ...b, id: `${b.id}-${i}`, bestSeller: false,
+  name: `${b.name.split(" ").slice(0, 2).join(" ")} ${l} ${series[(i + bi) % 10]}`,
+  look: `hue-rotate(${hue}deg) saturate(${1 + (i % 3) * 0.3})${i % 2 ? " contrast(1.1)" : ""}`,
+  flip: i % 2 === 1,
+  price: Math.round(b.price * (0.7 + i * 0.07)) - 0.1, oldPrice: Math.round(b.oldPrice * (0.7 + i * 0.07)) - 0.1,
 }))));
+
+export const imgStyle = (p: Product) => ({ filter: p.look, transform: p.flip ? "scaleX(-1)" : undefined });
