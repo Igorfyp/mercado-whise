@@ -120,13 +120,19 @@ export const STORE = {
   hours: "Seg - Sex: 8h às 22h",
 };
 
-// Extra catalog: real distinct products, each with its own photo.
+// Extra catalog: ~2000 items from real products; versions rotate through each product's own photos.
 import catalog from "./catalog.json";
-products.push(...catalog.map((c, i) => ({
-  id: c.id, name: c.name, image: c.image, category: c.cat, price: c.price,
-  oldPrice: Math.round(c.price * 1.4) - 0.1, rating: c.rating, reviews: `${(i % 9) + 1},${i % 10}k`,
-  description: `${c.name} com qualidade garantida, envio rápido para todo o Brasil e 7 dias para troca.`,
-  specs: ["Produto original", "Garantia de 90 dias", "Nota fiscal inclusa"], inBox: ["1x " + c.name],
+const ed = ["", "Edição 2026", "Kit Premium", "Versão Plus", "Linha Pro", "Edição Limitada", "Pack Família", "Modelo Compacto", "Versão Max", "Coleção Signature", "Kit Presente"];
+products.push(...catalog.flatMap((c, ci) => ed.map((e, v) => {
+  const price = Math.max(9.9, Math.round(c.p * (1 + v * 0.18)) - 0.1);
+  const name = e ? `${c.n} — ${e}` : c.n;
+  return {
+    id: `x${c.id}-${v}`, name, image: c.im[v % c.im.length]!, category: c.c, price,
+    oldPrice: Math.round(price * 1.4) - 0.1, rating: Math.min(5, Math.round((c.r + (v % 3) * 0.2) * 10) / 10),
+    reviews: `${((ci + v) % 9) + 1},${(ci * v) % 10}k`,
+    description: `${name}${c.b ? ` da marca ${c.b}` : ""}, com qualidade garantida, envio para todo o Brasil e 7 dias para troca.`,
+    specs: ["Produto original", "Garantia de 90 dias", "Nota fiscal inclusa"], inBox: ["1x " + name],
+  };
 })));
 
 export const imgStyle = (p: Product) => ({ filter: p.look, transform: p.flip ? "scaleX(-1)" : undefined });
