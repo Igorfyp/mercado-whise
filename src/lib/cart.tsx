@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { type Context, createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { products, type Product } from "./products";
 
 type Line = { id: string; qty: number };
@@ -13,7 +13,7 @@ type Ctx = {
 };
 
 // Keep one context instance across hot reloads (a reloaded module would otherwise create a second one).
-const g = globalThis as { __whiseCart?: React.Context<Ctx | null> };
+const g = globalThis as { __whiseCart?: Context<Ctx | null> };
 const CartContext = (g.__whiseCart ??= createContext<Ctx | null>(null));
 const KEY = "whise-cart";
 
