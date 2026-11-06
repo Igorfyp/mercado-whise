@@ -23,7 +23,9 @@ export function signIn(email: string, password: string) {
 export const signOut = () => localStorage.removeItem("whise-session");
 
 export const orders = () => get<Order[]>("whise-orders", []);
-export function saveOrder(o: Order) { set("whise-orders", [o, .export const STEPS = [
+export function saveOrder(o: Order) { set("whise-orders", [o, ...orders()]); }
+
+export const STEPS = [
   ["Pagamento aprovado", "Pagamento confirmado pelo banco", 0],
   ["Nota fiscal emitida", "WHISE - Centro de Distribuição, São Paulo/SP", 1],
   ["Pedido separado e embalado", "Centro de Distribuição, São Paulo/SP", 5],
