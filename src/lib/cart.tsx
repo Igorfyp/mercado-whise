@@ -12,7 +12,9 @@ type Ctx = {
   clear: () => void;
 };
 
-const CartContext = createContext<Ctx | null>(null);
+// Keep one context instance across hot reloads (a reloaded module would otherwise create a second one).
+const g = globalThis as { __whiseCart?: React.Context<Ctx | null> };
+const CartContext = (g.__whiseCart ??= createContext<Ctx | null>(null));
 const KEY = "whise-cart";
 
 export function CartProvider({ children }: { children: ReactNode }) {
