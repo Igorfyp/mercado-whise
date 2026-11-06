@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { categories, products } from "@/lib/products";
 import { ProductCard } from "@/components/site/ProductCard";
 import { PageShell } from "@/components/site/PageShell";
@@ -27,6 +28,7 @@ function Produtos() {
   let list = products.filter((p) => (!categoria || p.category === categoria) && (!q || p.name.toLowerCase().includes(q.toLowerCase())));
   if (ordem === "menor") list = [...list].sort((a, b) => a.price - b.price);
   if (ordem === "maior") list = [...list].sort((a, b) => b.price - a.price);
+  const [show, setShow] = useState(48);
   const cat = categories.find((c) => c.slug === categoria);
   const chip = "rounded-full border px-4 py-1.5 text-sm font-semibold hover:border-accent";
   const on = { className: "bg-primary text-primary-foreground border-primary" };
@@ -40,8 +42,9 @@ function Produtos() {
         </div>
       </div>
       <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-        {list.map((p) => <ProductCard key={p.id} p={p} />)}
+        {list.slice(0, show).map((p) => <ProductCard key={p.id} p={p} />)}
       </div>
+      {show < list.length && <button onClick={() => setShow((n) => n + 48)} className="mx-auto mt-8 block rounded-full bg-primary px-8 py-3 font-bold text-primary-foreground">Ver mais produtos</button>}
       {list.length === 0 && <p className="py-16 text-center text-muted-foreground">Nenhum produto encontrado. <Link to="/produtos" className="text-primary">Ver todos</Link></p>}
     </PageShell>
   );
