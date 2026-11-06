@@ -24,7 +24,7 @@ function Conta() {
         <h2 className="mb-3 font-bold">Meus pedidos</h2>
         {list.length ? list.map((o) => (
           <Link key={o.id} to="/pedido/$id" params={{ id: o.id }} className="mb-2 flex justify-between rounded-xl border bg-card p-4 hover:border-accent">
-            <span>#{o.id} · {STEPS[stepFor(o.createdAt)]}</span><span className="font-bold text-primary">{brl(o.total)}</span>
+            <span>#{o.id} · {o.refund ? "Reembolso solicitado" : STEPS[stepFor(o.createdAt)]![0]}</span><span className="font-bold text-primary">{brl(o.total)}</span>
           </Link>
         )) : <p className="text-muted-foreground">Nenhum pedido ainda. <Link to="/produtos" className="text-primary">Comprar agora</Link></p>}
         <button onClick={() => { signOut(); setUser(null); }} className="mt-6 rounded-full border px-5 py-2 text-sm font-bold">Sair</button>

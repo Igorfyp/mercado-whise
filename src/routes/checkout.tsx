@@ -36,6 +36,7 @@ function Checkout() {
       items: lines.map((l) => ({ name: l.product.name, qty: l.qty, price: l.product.price })),
     });
     clear();
+    sessionStorage.setItem("whise-notify", id);
     navigate({ to: "/pedido/$id", params: { id } });
   }
 
