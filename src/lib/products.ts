@@ -122,7 +122,7 @@ export const STORE = {
 
 // Extra catalog: ~2000 items from real products; versions rotate through each product's own photos.
 import catalog from "./catalog.json";
-const ed = ["", "Edição 2026", "Kit Premium", "Versão Plus", "Linha Pro", "Edição Limitada", "Pack Família", "Modelo Compacto", "Versão Max", "Coleção Signature", "Kit Presente"];
+const ed = [""];
 products.push(...catalog.flatMap((c, ci) => ed.map((e, v) => {
   const price = Math.max(9.9, Math.round(c.p * (1 + v * 0.18)) - 0.1);
   const name = e ? `${c.n} — ${e}` : c.n;
