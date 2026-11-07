@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, Circle, RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
+import logo from "@/assets/whise-logo.png.asset.json";
 import { PageShell } from "@/components/site/PageShell";
 import { brl } from "@/lib/products";
 import { orders, requestRefund, STEPS, stepFor, type Order } from "@/lib/store";
@@ -39,8 +40,8 @@ function Pedido() {
         onClick={() => setNotify(false)}
         className={`fixed left-1/2 top-3 z-50 w-[92%] max-w-sm -translate-x-1/2 border bg-card/95 p-3 shadow-2xl backdrop-blur transition-all duration-500 ${typeof navigator !== "undefined" && /iPhone|iPad|Mac/.test(navigator.userAgent) ? "rounded-2xl" : "rounded-[2rem]"} ${notify ? "translate-y-0 opacity-100" : "-translate-y-40 opacity-0"}`}
       >
-        <div className="flex items-center gap-2 text-xs text-muted-foreground"><span className={`grid h-5 w-5 place-items-center bg-accent text-[10px] font-bold text-accent-foreground ${typeof navigator !== "undefined" && /iPhone|iPad|Mac/.test(navigator.userAgent) ? "rounded-md" : "rounded-full"}`}>$</span>BANCO · agora</div>
-        <p className="mt-1 text-sm font-bold">Pagamento concluído</p>
+        <div className="flex items-center gap-2 text-xs text-muted-foreground"><span className={`grid h-8 w-8 place-items-center overflow-hidden bg-background ${typeof navigator !== "undefined" && /iPhone|iPad|Mac/.test(navigator.userAgent) ? "rounded-md" : "rounded-full"}`}><img src={logo.url} alt="WHISE" className="h-full w-full object-contain" /></span>WHISE · agora</div>
+        <div className="mt-1 flex items-center justify-between gap-2"><p className="text-sm font-bold">Pagamento concluído</p><p className="text-base font-extrabold text-primary">{brl(o.total)}</p></div>
         <p className="text-sm">{o.method} de {brl(o.total)} aprovado para WHISE LTDA.</p>
       </div>
 
