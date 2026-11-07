@@ -37,10 +37,10 @@ function Pedido() {
     <PageShell title={`Pedido #${o.id}`} subtitle="Compra confirmada! Obrigado por comprar na WHISE.">
       <div
         onClick={() => setNotify(false)}
-        className={`fixed left-1/2 top-3 z-50 w-[92%] max-w-sm -translate-x-1/2 rounded-2xl border bg-card/95 p-3 shadow-2xl backdrop-blur transition-all duration-500 ${notify ? "translate-y-0 opacity-100" : "-translate-y-40 opacity-0"}`}
+        className={`fixed left-1/2 top-3 z-50 w-[92%] max-w-sm -translate-x-1/2 border bg-card/95 p-3 shadow-2xl backdrop-blur transition-all duration-500 ${typeof navigator !== "undefined" && /iPhone|iPad|Mac/.test(navigator.userAgent) ? "rounded-2xl" : "rounded-[2rem]"} ${notify ? "translate-y-0 opacity-100" : "-translate-y-40 opacity-0"}`}
       >
-        <div className="flex items-center gap-2 text-xs text-muted-foreground"><span className="grid h-5 w-5 place-items-center rounded-md bg-accent text-[10px] font-bold text-accent-foreground">$</span>BANCO · agora</div>
-        <p className="mt-1 text-sm font-bold">Você fez uma transação</p>
+        <div className="flex items-center gap-2 text-xs text-muted-foreground"><span className={`grid h-5 w-5 place-items-center bg-accent text-[10px] font-bold text-accent-foreground ${typeof navigator !== "undefined" && /iPhone|iPad|Mac/.test(navigator.userAgent) ? "rounded-md" : "rounded-full"}`}>$</span>BANCO · agora</div>
+        <p className="mt-1 text-sm font-bold">Pagamento concluído</p>
         <p className="text-sm">{o.method} de {brl(o.total)} aprovado para WHISE LTDA.</p>
       </div>
 
